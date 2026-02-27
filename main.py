@@ -1,7 +1,7 @@
-# local_search_server.py
+# main.py
 
 from mcp.server.fastmcp import FastMCP
-from duckduckgo_search import DDGS
+from ddgs import DDGS
 import requests
 from bs4 import BeautifulSoup
 
@@ -27,16 +27,15 @@ def web_search(
     - safesearch: 'on', 'moderate', 'off'.
     - timelimit: 'd' (day), 'w' (week), 'm' (month), 'y' (year).
     """
-    print(f"Received search query: '{query}' with settings: region={region}, safesearch={safesearch}, timelimit={timelimit}")
+    print(f"Received search query: '{query}' with settings: region={region}, safesearch={safesearch}")
     try:
-        # --- MODIFIED LINE ---
         with DDGS() as ddgs:
             results = list(ddgs.text(
-                keywords=query,
+                query=query,
                 region=region,
                 safesearch=safesearch,
-                timelimit=timelimit,
-                max_results=num_results
+                max_results=num_results,
+                timelimit=timelimit
             ))
 
         if not results:
@@ -56,7 +55,6 @@ def web_search(
         print(f"An error occurred during search: {e}")
         return f"Error: Could not perform the search. Details: {e}"
 
-# ... (The rest of the file remains unchanged) ...
 @mcp.tool()
 def get_page_content(url: str) -> str:
     # ... (no changes here) ...
