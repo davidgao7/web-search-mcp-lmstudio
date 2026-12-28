@@ -69,6 +69,30 @@ Add the following configuration to your LM Studio `mcp.json` file:
 
 **Note**: Replace `/absolute/path/to/web-search-lmstudio-mcp/` with the actual absolute path to your cloned repository.
 
+### Windows
+
+On Windows, some users hit an "escaped character" error from LM Studio when it
+starts the server with the `uv` configuration above (see issue #1). If that
+happens for you, point `command` at the Python interpreter from the virtual
+environment created during setup instead of `uv`:
+
+```json
+{
+  "mcpServers": {
+    "local-web-search": {
+      "command": "C://Users/<your-username>/web-search-mcp-lmstudio/.venv/Scripts/python",
+      "args": [
+        "C://Users/<your-username>/web-search-mcp-lmstudio/main.py"
+      ]
+    }
+  }
+}
+```
+
+**Note**: Replace `<your-username>` with your Windows user name, and adjust the
+rest of the path to match where you cloned this repository. This configuration
+was tested on Windows by @shubham-00 in issue #1.
+
 ## Usage
 
 Once configured, the web search tools will be available in LM Studio:
